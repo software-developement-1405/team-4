@@ -19,3 +19,15 @@ if __name__ == "__main__":
         if name.startswith("test_") and callable(fn):
             fn()
     print("OK")
+
+    def test_format_receipt():
+     cart = [
+        {"name": "Book", "price": 100},
+        {"name": "Pen", "price": 50}
+    ]
+
+     result = format_receipt(cart)
+
+     assert "Book - 100" in result
+     assert "Pen - 50" in result
+     assert "Total: 150" in result
