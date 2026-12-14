@@ -1,5 +1,11 @@
 """Shopping cart helpers."""
 
+def clear_cart(cart):
+    cart.clear()
+    return cart
+
+def is_empty(cart):
+    return len(cart) == 0
 
 def add_item(cart, name, qty=1):
     cart[name] = cart.get(name, 0) + qty
