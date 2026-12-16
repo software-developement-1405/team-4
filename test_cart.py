@@ -12,6 +12,9 @@ def test_existing():
 # def test_remove_item():
 #     assert remove_item({"pen": 2, "book": 1}, "pen") == {"book": 1}
 
+def test_clear_cart():
+    c = clear_cart({"pen": 1})
+    assert c == {} and is_empty(c)
 
 if __name__ == "__main__":
     # every test_* function in this file runs here
