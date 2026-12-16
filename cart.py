@@ -19,3 +19,17 @@ def item_count(cart):
 
 def cheapest_price(prices):
     return min(prices.values())
+
+def format_receipt(cart):
+    if not cart:
+        return "سبد خرید خالی است"
+
+    receipt = "Receipt:\n"
+    total = 0
+
+    for item in cart:
+        receipt += f"{item['name']} - {item['price']}\n"
+        total += item['price']
+
+    receipt += f"Total: {total}"
+    return receipt
