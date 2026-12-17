@@ -16,11 +16,18 @@ def test_clear_cart():
     c = clear_cart({"pen": 1})
     assert c == {} and is_empty(c)
 
+
+def test_price_with_vat():
+    assert price_with_vat(100) == 120.0
+    assert price_with_vat(50, 0.1) == 55.0    
+
 if __name__ == "__main__":
     # every test_* function in this file runs here
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):
             fn()
+
+    test_price_with_vat()        
     print("OK")
 
     def test_format_receipt():

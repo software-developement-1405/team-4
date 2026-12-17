@@ -39,3 +39,8 @@ def format_receipt(cart):
 
     receipt += f"Total: {total}"
     return receipt
+
+
+
+def price_with_vat(total, rate=0.2):
+    return round(total * (1 + rate), 2)
