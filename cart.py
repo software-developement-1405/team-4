@@ -39,3 +39,7 @@ def format_receipt(cart):
 
     receipt += f"Total: {total}"
     return receipt
+
+
+def is_empty(cart):
+    return len(cart) == 0
