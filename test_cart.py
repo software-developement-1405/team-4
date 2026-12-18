@@ -46,6 +46,10 @@ if __name__ == "__main__":
      assert "Pen - 50" in result
      assert "Total: 150" in result
 
+def test_apply_coupon_code():
+    assert apply_coupon_code(200, "OFF10") == 180.0
+    assert apply_coupon_code(200, "OFF20") == 160.0
+    assert apply_coupon_code(200, "XYZ") == 200
 def test_most_expensive_item():
     assert most_expensive_item({"pen": 2, "book": 1}, {"pen": 1.5, "book": 12.0}) == "book"
     assert most_expensive_item({}, {"pen": 1.5}) is None
