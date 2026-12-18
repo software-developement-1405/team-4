@@ -40,6 +40,10 @@ def format_receipt(cart):
     receipt += f"Total: {total}"
     return receipt
 
+def most_expensive_item(cart, prices):
+    if not cart:
+        return None
+    return max(cart, key=lambda name: prices[name])
 
 
 def price_with_vat(total, rate=0.2):
