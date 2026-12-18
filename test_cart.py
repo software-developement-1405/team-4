@@ -20,6 +20,10 @@ def test_clear_cart():
 def test_price_with_vat():
     assert price_with_vat(100) == 120.0
     assert price_with_vat(50, 0.1) == 55.0    
+    
+def test_is_empty():
+    assert is_empty({}) is True
+    assert is_empty({"pen": 1}) is False
 
 if __name__ == "__main__":
     # every test_* function in this file runs here
@@ -29,7 +33,7 @@ if __name__ == "__main__":
 
     test_price_with_vat()        
     print("OK")
-
+    # test_is_empty()
     def test_format_receipt():
      cart = [
         {"name": "Book", "price": 100},
