@@ -44,3 +44,9 @@ def most_expensive_item(cart, prices):
     if not cart:
         return None
     return max(cart, key=lambda name: prices[name])
+
+
+def price_with_vat(total, rate=0.2):
+    return round(total * (1 + rate), 2)
+def is_empty(cart):
+    return len(cart) == 0
