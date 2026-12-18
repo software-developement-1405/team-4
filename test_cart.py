@@ -16,13 +16,24 @@ def test_clear_cart():
     c = clear_cart({"pen": 1})
     assert c == {} and is_empty(c)
 
+
+def test_price_with_vat():
+    assert price_with_vat(100) == 120.0
+    assert price_with_vat(50, 0.1) == 55.0    
+    
+def test_is_empty():
+    assert is_empty({}) is True
+    assert is_empty({"pen": 1}) is False
+
 if __name__ == "__main__":
     # every test_* function in this file runs here
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):
             fn()
-    print("OK")
 
+    test_price_with_vat()        
+    print("OK")
+    # test_is_empty()
     def test_format_receipt():
      cart = [
         {"name": "Book", "price": 100},
@@ -39,3 +50,6 @@ def test_apply_coupon_code():
     assert apply_coupon_code(200, "OFF10") == 180.0
     assert apply_coupon_code(200, "OFF20") == 160.0
     assert apply_coupon_code(200, "XYZ") == 200
+def test_most_expensive_item():
+    assert most_expensive_item({"pen": 2, "book": 1}, {"pen": 1.5, "book": 12.0}) == "book"
+    assert most_expensive_item({}, {"pen": 1.5}) is None
