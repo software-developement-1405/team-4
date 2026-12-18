@@ -53,3 +53,8 @@ def price_with_vat(total, rate=0.2):
     return round(total * (1 + rate), 2)
 def is_empty(cart):
     return len(cart) == 0
+
+def shipping_cost(total):
+    if total < 50:
+        return 4.99
+    return 0
