@@ -54,6 +54,10 @@ def price_with_vat(total, rate=0.2):
 def is_empty(cart):
     return len(cart) == 0
 
+def shipping_cost(total):
+    if total < 50:
+        return 4.99
+    return 0
 def remove_item(cart, name):
     cart.pop(name, None)
     return cart

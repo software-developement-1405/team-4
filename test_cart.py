@@ -56,3 +56,9 @@ def test_apply_coupon_code():
 def test_most_expensive_item():
     assert most_expensive_item({"pen": 2, "book": 1}, {"pen": 1.5, "book": 12.0}) == "book"
     assert most_expensive_item({}, {"pen": 1.5}) is None
+
+def test_shipping_cost():
+    assert shipping_cost(49.99) == 4.99
+    assert shipping_cost(50) == 0
+    assert shipping_cost(100) == 0
+    assert shipping_cost(30) == 4.99
